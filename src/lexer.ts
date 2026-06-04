@@ -1,4 +1,4 @@
-import { Token, TokenType } from './token';
+import { Token, TokenType } from './token.js';
 
 const KEYWORDS: Record<string, TokenType> = {
     'def': TokenType.DEF,

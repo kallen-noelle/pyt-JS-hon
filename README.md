@@ -9,9 +9,8 @@ PyScript aims to provide developers with a familiar Python-style syntax while en
 ### Core Design Philosophy
 
 1. **Python-style syntax** - Uses indentation, `def`, `class`, `if` and other Python syntax elements
-2. **JavaScript built-in objects preserved** - `range`, `str`, `set`, etc. use native JS implementations
-3. **JS-specific features retained** - Such as trailing commas in object literals, `async/await`, etc.
-4. **Keyword escaping** - JS keywords used as variable names are automatically escaped (e.g., `function` → `def`)
+2. **JS-specific features retained** - Such as trailing commas in object literals, `async/await`, etc.
+3. **Keyword escaping** - JS keywords used as variable names are automatically escaped (e.g., `function` → `def`)
 
 ### Why Choose PyScript
 
@@ -24,17 +23,17 @@ PyScript aims to provide developers with a familiar Python-style syntax while en
 
 ### Supported Syntax Features
 
-| Feature | PyScript Syntax | Generated JavaScript |
-|---------|----------------|---------------------|
-| Variable Declaration | `a = 1` | `let a = 1` |
-| Multi-variable Assignment | `a, b = 1, 2` | `let [a, b] = [1, 2]` |
-| Async Function | `async def fn():` | `async function fn() {}` |
-| Await Expression | `await fetch()` | `await fetch()` |
-| Class Definition | `class Foo:` | `class Foo {}` |
-| Class Inheritance | `class Bar(Foo):` | `class Bar extends Foo {}` |
-| Lambda Expression | `lambda x: x*x` | `(x) => (x * x)` |
-| Conditional Expression | `x if a else b` | `(a) ? x : b` |
-| Print Output | `print(x)` | `console.log(x)` |
+| Feature                   | PyScript Syntax   | Generated JavaScript       |
+| ------------------------- | ----------------- | -------------------------- |
+| Variable Declaration      | `a = 1`           | `let a = 1`                |
+| Multi-variable Assignment | `a, b = 1, 2`     | `let [a, b] = [1, 2]`      |
+| Async Function            | `async def fn():` | `async function fn() {}`   |
+| Await Expression          | `await fetch()`   | `await fetch()`            |
+| Class Definition          | `class Foo:`      | `class Foo {}`             |
+| Class Inheritance         | `class Bar(Foo):` | `class Bar extends Foo {}` |
+| Lambda Expression         | `lambda x: x*x`   | `(x) => (x * x)`           |
+| Conditional Expression    | `x if a else b`   | `(a) ? x : b`              |
+| Print Output              | `print(x)`        | `console.log(x)`           |
 
 ## Installation
 
@@ -103,15 +102,15 @@ let [a, b, c] = [1, 2, 3];
 
 ## Supported Literal Types
 
-| PyScript | JavaScript |
-|----------|------------|
-| `42` | `42` |
-| `3.14` | `3.14` |
-| `"hello"` | `"hello"` |
-| `True` | `true` |
-| `False` | `false` |
-| `None` | `null` |
-| `[1, 2, 3]` | `[1, 2, 3]` |
+| PyScript         | JavaScript       |
+| ---------------- | ---------------- |
+| `42`             | `42`             |
+| `3.14`           | `3.14`           |
+| `"hello"`        | `"hello"`        |
+| `True`           | `true`           |
+| `False`          | `false`          |
+| `None`           | `null`           |
+| `[1, 2, 3]`      | `[1, 2, 3]`      |
 | `{key: "value"}` | `{key: "value"}` |
 
 ## Keyword Escaping Rules
@@ -119,11 +118,11 @@ let [a, b, c] = [1, 2, 3];
 When JavaScript keywords are used as variable names, the compiler automatically escapes them:
 
 | PyScript Variable | JavaScript Variable |
-|-------------------|---------------------|
-| `function` | `def` |
-| `var` | `var_` |
-| `let` | `let_` |
-| `const` | `const_` |
+| ----------------- | ------------------- |
+| `function`        | `def`               |
+| `var`             | `var_`              |
+| `let`             | `let_`              |
+| `const`           | `const_`            |
 
 ## Compilation Error Handling
 

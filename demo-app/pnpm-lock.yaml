@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      py-style-js:
+        specifier: ^0.1.4
+        version: 0.1.4
+
+packages:
+
+  py-style-js@0.1.4:
+    resolution: {integrity: sha512-3Bsfed/Sd5CXQhHFII6dIrgRuyduAguHM1oaguO/b6OlcW0FFCz6/e29FqE2hx+VIRY86xQDSwOKLk9m6ALisQ==}
+    engines: {node: '>=14.0.0'}
+    hasBin: true
+
+snapshots:
+
+  py-style-js@0.1.4: {}

@@ -2,6 +2,14 @@
 
 一个将类 Python 语法转换为 JavaScript 的编译器。该项目旨在提供一种语法层面的转换，保留 JavaScript 的内置对象和特性。
 
+### 语言设计原则
+
+1. **语法层面采用 Python 风格** - 使用缩进、`def`、`class`、`if` 等 Python 语法
+2. **保留 JS 特有特性** - 如对象字面量末尾逗号、`async/await` 等
+3. **关键字转义** - JS 关键字作为变量名时自动转义（如 `function` → `def`）
+
+   <br />
+
 ## 功能特点
 
 ### 支持的语法特性
@@ -17,12 +25,6 @@
 | Lambda 表达式 | `lambda x: x*x`   | `(x) => (x * x)`           |
 | 条件表达式      | `x if a else b`   | `(a) ? x : b`              |
 | 打印输出       | `print(x)`        | `console.log(x)`           |
-
-### 语言设计原则
-
-1. **语法层面采用 Python 风格** - 使用缩进、`def`、`class`、`if` 等 Python 语法
-2. **保留 JS 特有特性** - 如对象字面量末尾逗号、`async/await` 等
-3. **关键字转义** - JS 关键字作为变量名时自动转义（如 `function` → `def`）
 
 ## 安装
 

@@ -1,0 +1,21 @@
+{
+  "name": "py-style-js-demo",
+  "version": "1.0.0",
+  "description": "Demo app using py-style-js compiler",
+  "type": "module",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "pyscript src/app.py dist/app.js",
+    "start": "node dist/app.js",
+    "dev": "pyscript src/app.py dist/app.js && node dist/app.js"
+  },
+  "keywords": [
+    "pyscript",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "py-style-js": "^0.1.4"
+  }
+}

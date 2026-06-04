@@ -1,7 +1,7 @@
 import * as fs from 'fs';
-import { Lexer } from './lexer';
-import { Parser } from './parser';
-import { Generator } from './generator';
+import { Lexer } from './lexer.js';
+import { Parser } from './parser.js';
+import { Generator } from './generator.js';
 
 export function compile(input: string, outputFile?: string): string {
     // 临时去掉冗长打印，让程序更快
@@ -61,7 +61,7 @@ export function compileFile(filename: string, outputFile?: string): void {
     }
 }
 
-if (require.main === module) {
+if (import.meta.url === `file://${process.argv[1]}`) {
     const args = process.argv.slice(2);
     if (args.length === 0) {
         console.error('Usage: pys <file.py> [output.js]');

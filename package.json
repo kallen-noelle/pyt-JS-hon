@@ -1,19 +1,47 @@
 {
-  "name": "pys",
-  "version": "0.1.0",
-  "description": "Python to JavaScript transpiler",
+  "name": "py-style-js",
+  "version": "0.1.4",
+  "description": "PyScript - A Python-like language that compiles to JavaScript",
   "main": "dist/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
   "bin": {
-    "pys": "./bin/pys"
+    "pyscript": "./bin/pyscript"
   },
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/index.ts",
-    "test": "ts-node src/index.ts examples/hello.pys"
+    "test": "ts-node src/index.ts examples/test.py examples/test.js",
+    "prepublishOnly": "pnpm build"
   },
-  "keywords": ["python", "javascript", "transpiler"],
-  "author": "",
+  "keywords": [
+    "pyscript",
+    "python",
+    "javascript",
+    "transpiler",
+    "compiler"
+  ],
+  "author": "Your Name",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/pyscript-compiler"
+  },
+  "homepage": "https://github.com/yourusername/pyscript-compiler#readme",
+  "bugs": {
+    "url": "https://github.com/yourusername/pyscript-compiler/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
   "dependencies": {},
   "devDependencies": {
     "@types/node": "^20.0.0",
