@@ -1,0 +1,23 @@
+{
+  "name": "pys",
+  "version": "0.1.0",
+  "description": "Python to JavaScript transpiler",
+  "main": "dist/index.js",
+  "bin": {
+    "pys": "./bin/pys"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "test": "ts-node src/index.ts examples/hello.pys"
+  },
+  "keywords": ["python", "javascript", "transpiler"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  }
+}
