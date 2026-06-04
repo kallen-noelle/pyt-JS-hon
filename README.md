@@ -1,46 +1,58 @@
-# Py2JS Compiler
+# PyScript Compiler
 
-一个将类 Python 语法转换为 JavaScript 的编译器。该项目旨在提供一种语法层面的转换，保留 JavaScript 的内置对象和特性。
+PyScript is a Python-like programming language that compiles to JavaScript and can run in browsers or Node.js environments.
 
-## 功能特点
+## About PyScript
 
-### 支持的语法特性
+PyScript aims to provide developers with a familiar Python-style syntax while enjoying the power of the JavaScript ecosystem. It is not a complete implementation of Python, but a syntax-level transpilation tool.
 
-| 特性         | Python 风格语法       | 生成的 JavaScript             |
-| ---------- | ----------------- | -------------------------- |
-| 变量声明       | `a = 1`           | `let a = 1`                |
-| 多变量赋值      | `a, b = 1, 2`     | `let [a, b] = [1, 2]`      |
-| 异步函数       | `async def fn():` | `async function fn() {}`   |
-| await 表达式  | `await fetch()`   | `await fetch()`            |
-| 类定义        | `class Foo:`      | `class Foo {}`             |
-| 类继承        | `class Bar(Foo):` | `class Bar extends Foo {}` |
-| Lambda 表达式 | `lambda x: x*x`   | `(x) => (x * x)`           |
-| 条件表达式      | `x if a else b`   | `(a) ? x : b`              |
-| 打印输出       | `print(x)`        | `console.log(x)`           |
+### Core Design Philosophy
 
-### 语言设计原则
+1. **Python-style syntax** - Uses indentation, `def`, `class`, `if` and other Python syntax elements
+2. **JavaScript built-in objects preserved** - `range`, `str`, `set`, etc. use native JS implementations
+3. **JS-specific features retained** - Such as trailing commas in object literals, `async/await`, etc.
+4. **Keyword escaping** - JS keywords used as variable names are automatically escaped (e.g., `function` → `def`)
 
-1. **语法层面采用 Python 风格** - 使用缩进、`def`、`class`、`if` 等 Python 语法
-2. **保留 JS 特有特性** - 如对象字面量末尾逗号、`async/await` 等
-3. **关键字转义** - JS 关键字作为变量名时自动转义（如 `function` → `def`）
+### Why Choose PyScript
 
-## 安装
+- **Familiar Syntax**: Python-style syntax reduces learning curve
+- **Powerful Ecosystem**: Direct access to all JavaScript libraries and frameworks
+- **Seamless Integration**: Compiled code runs directly in browsers or Node.js
+- **Flexibility**: Combines Python's concise syntax with JavaScript's power
+
+## Features
+
+### Supported Syntax Features
+
+| Feature | PyScript Syntax | Generated JavaScript |
+|---------|----------------|---------------------|
+| Variable Declaration | `a = 1` | `let a = 1` |
+| Multi-variable Assignment | `a, b = 1, 2` | `let [a, b] = [1, 2]` |
+| Async Function | `async def fn():` | `async function fn() {}` |
+| Await Expression | `await fetch()` | `await fetch()` |
+| Class Definition | `class Foo:` | `class Foo {}` |
+| Class Inheritance | `class Bar(Foo):` | `class Bar extends Foo {}` |
+| Lambda Expression | `lambda x: x*x` | `(x) => (x * x)` |
+| Conditional Expression | `x if a else b` | `(a) ? x : b` |
+| Print Output | `print(x)` | `console.log(x)` |
+
+## Installation
 
 ```bash
 pnpm install
 ```
 
-## 使用方法
+## Usage
 
-### 编译单个文件
+### Compile a Single File
 
 ```bash
 npx ts-node src/index.ts <input.py> <output.js>
 ```
 
-### 示例
+### Example
 
-输入文件 `examples/test.py`:
+Input file `examples/test.py`:
 
 ```python
 async def fetch_data(url):
@@ -53,7 +65,7 @@ async def main():
 a, b, c = 1, 2, 3
 ```
 
-生成的 JavaScript:
+Generated JavaScript:
 
 ```javascript
 async function fetch_data(url) {
@@ -68,75 +80,75 @@ async function main() {
 let [a, b, c] = [1, 2, 3];
 ```
 
-## 项目结构
+## Project Structure
 
 ```
 .
-├── src/                 # 源代码目录
-│   ├── token.ts        # Token 类型定义
-│   ├── lexer.ts        # 词法分析器
-│   ├── parser.ts       # 语法分析器（AST 构建）
-│   ├── generator.ts    # 代码生成器
-│   ├── ast.ts          # AST 类型定义
-│   └── index.ts        # 主入口文件
-├── examples/           # 示例文件
-│   ├── test.py         # 综合测试用例
-│   ├── class-test.py   # 类定义测试
+├── src/                 # Source code directory
+│   ├── token.ts        # Token type definitions
+│   ├── lexer.ts        # Lexer (tokenizer)
+│   ├── parser.ts       # Parser (AST builder)
+│   ├── generator.ts    # Code generator
+│   ├── ast.ts          # AST type definitions
+│   └── index.ts        # Main entry file
+├── examples/           # Example files
+│   ├── test.py         # Comprehensive test case
+│   ├── class-test.py   # Class definition test
 │   └── ...
-├── package.json        # 项目配置
-├── tsconfig.json       # TypeScript 配置
-├── SPEC.md             # 语言规范
-└── MAPPING.md          # 语法映射说明
+├── package.json        # Project configuration
+├── tsconfig.json       # TypeScript configuration
+├── SPEC.md             # Language specification
+└── MAPPING.md          # Syntax mapping documentation
 ```
 
-## 支持的字面量类型
+## Supported Literal Types
 
-| Python 风格        | JavaScript       |
-| ---------------- | ---------------- |
-| `42`             | `42`             |
-| `3.14`           | `3.14`           |
-| `"hello"`        | `"hello"`        |
-| `True`           | `true`           |
-| `False`          | `false`          |
-| `None`           | `null`           |
-| `[1, 2, 3]`      | `[1, 2, 3]`      |
+| PyScript | JavaScript |
+|----------|------------|
+| `42` | `42` |
+| `3.14` | `3.14` |
+| `"hello"` | `"hello"` |
+| `True` | `true` |
+| `False` | `false` |
+| `None` | `null` |
+| `[1, 2, 3]` | `[1, 2, 3]` |
 | `{key: "value"}` | `{key: "value"}` |
 
-## 关键字转义规则
+## Keyword Escaping Rules
 
-当使用 JavaScript 关键字作为变量名时，编译器会自动转义：
+When JavaScript keywords are used as variable names, the compiler automatically escapes them:
 
-| Python 变量名 | JavaScript 变量名 |
-| ---------- | -------------- |
-| `function` | `def`          |
-| `var`      | `var_`         |
-| `let`      | `let_`         |
-| `const`    | `const_`       |
+| PyScript Variable | JavaScript Variable |
+|-------------------|---------------------|
+| `function` | `def` |
+| `var` | `var_` |
+| `let` | `let_` |
+| `const` | `const_` |
 
-## 编译错误处理
+## Compilation Error Handling
 
-编译器具有错误恢复机制：
+The compiler has error recovery mechanisms:
 
-- 遇到错误语句时会跳过并继续解析后续代码
-- 编译失败时仍会输出已成功编译的部分
-- 错误信息会显示在控制台
+- Skips error statements and continues parsing subsequent code
+- Outputs successfully compiled parts even when compilation fails
+- Error messages are displayed in the console
 
-## 开发
+## Development
 
 ```bash
-# 安装依赖
+# Install dependencies
 pnpm install
 
-# 开发模式
+# Development mode
 pnpm run dev
 
-# 编译 TypeScript
+# Compile TypeScript
 pnpm run build
 
-# 运行测试
+# Run tests
 pnpm test
 ```
 
-## 许可证
+## License
 
 MIT License
